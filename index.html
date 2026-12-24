@@ -236,7 +236,7 @@ body.viewer #dock:is(:hover,:focus-within){opacity:1}
 @media(hover:none){body.viewer.idle #dock{opacity:.4}}
 #dock button{background:#ffffff1a;border-color:#ffffff33;color:#fff}
 #dock [data-for]{display:none}
-body[data-tool=give] #dock [data-for~=give],body[data-tool=count] #dock [data-for~=count],body[data-tool=wheel] #dock [data-for~=wheel],body[data-tool=poll] #dock [data-for~=poll],body[data-tool=live] #dock [data-for~=live]{display:inline-flex}
+body[data-tool=give] #dock [data-for~=give],body[data-tool=count] #dock [data-for~=count],body[data-tool=wheel] #dock [data-for~=wheel],body[data-tool=qa] #dock [data-for~=qa],body[data-tool=guess] #dock [data-for~=guess],body[data-tool=poll] #dock [data-for~=poll],body[data-tool=live] #dock [data-for~=live]{display:inline-flex}
 /* giveaway na streamie */
 body.viewer[data-tool=give]{color-scheme:dark;--text:#fff;--mute:#cbc6f0;--surface:#ffffff14;--surface-2:#ffffff1a;--line:#ffffff30;--ok:#7dffc4;--gold:#ffd56b;--wall:var(--stage)}
 body.viewer #v-give{padding:32px 20px 90px}
@@ -270,7 +270,7 @@ body.viewer #winbox:has(#won:empty){display:none}
   .sidetrees,body[data-theme=xmas] .sidetrees{display:none}
   .logo{position:sticky;top:0;z-index:25;margin:0;padding:calc(9px + env(safe-area-inset-top)) 14px 9px;background:var(--side);border-bottom:1px solid var(--line)}
   .logo img{width:38px;height:38px}
-  #bar{position:fixed;inset:auto 0 0;z-index:21;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--side);border-top:1px solid var(--line)}
+  #bar{position:fixed;inset:auto 0 0;z-index:21;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--side);border-top:1px solid var(--line)}
   #bar button{flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:4px 0;font-size:10.5px;white-space:nowrap}
   #bar button svg{width:21px;height:21px}
   .long{display:none}.short{display:inline}
@@ -399,6 +399,54 @@ body[data-theme=glow] :is(.goal,#pbars) progress{accent-color:#0ea5e9}
 body[data-theme=glow] :is(#home .big,#go){background:linear-gradient(100deg,#7dd3fc,#38bdf8,#7dd3fc);background-size:200%;color:#03121f;box-shadow:0 0 30px #38bdf899}
 body.viewer[data-theme=glow]{--glass:#ffffffb3;--edge:#7dd3fc99}
 body.viewer[data-theme=glow][data-tool=give]{color-scheme:light;--text:#05070d;--mute:#334155;--surface:#fff;--surface-2:#f0f9ff;--line:#bae6fd;--ok:#047857;--gold:#0369a1}
+
+/* ====== PROSTE MENU, Q&A, ANIMACJE ====== */
+.hubg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
+.steps{justify-content:center}.steps span{background:var(--glass);border-color:var(--edge)}
+.view:not(.hide) :is(.card,.tool,.screen){animation:rise .55s cubic-bezier(.2,1.2,.3,1) backwards}
+.view:not(.hide) .tool:nth-child(2){animation-delay:.07s}
+.view:not(.hide) .tool:nth-child(3){animation-delay:.14s}
+.view:not(.hide) .tool:nth-child(4){animation-delay:.21s}
+.view:not(.hide) .tool:nth-child(n+5){animation-delay:.28s}
+button:not(.tool){transition:transform .2s,box-shadow .2s}
+button:not(.tool):hover{transform:translateY(-2px)}
+button:not(.tool):active{transform:scale(.93)}
+button:hover svg.lucide{animation:wig .5s}
+@keyframes wig{30%{transform:rotate(-15deg) scale(1.25)}60%{transform:rotate(12deg)}}
+.tool .ico{animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-5px)}}
+.rip{position:fixed;z-index:99;width:16px;height:16px;margin:-8px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(7);opacity:0}}
+#qbox,#gbox{position:relative;width:88%;display:grid;justify-items:center;font-size:5cqmin;text-align:center}
+.qbig{font-size:9cqmin;font-weight:800;animation:rise .5s both}
+.qcard{display:grid;justify-items:center;gap:2cqmin;width:100%;padding:4cqmin;border-radius:5cqmin;background:#ffffff1c;border:1px solid #ffffff55;box-shadow:0 0 50px #c026d366;animation:qin .7s cubic-bezier(.2,1.4,.3,1) both}
+.qcard img,.qcard>i{width:16cqmin;height:16cqmin;border-radius:50%;border:.8cqmin solid #ff5c93;display:grid;place-items:center;font:normal 8cqmin/1 sans-serif;animation:spinin .8s .2s both}
+.qcard p{margin:0;font-size:6cqmin;font-weight:700;overflow-wrap:anywhere}
+.qcard p span{display:inline-block;animation:rise .4s both}
+@keyframes qin{from{opacity:0;transform:perspective(900px) rotateY(-90deg) scale(.4)}}
+body[data-theme=glow] .qcard{background:#fff;border-color:#7dd3fc;box-shadow:0 0 50px #38bdf899}
+body[data-theme=glow] .qcard img,body[data-theme=glow] .qcard>i{border-color:#38bdf8}
+.atabs{flex-wrap:wrap;margin-top:16px}
+#aout progress{width:100%;height:14px}
+.bars15{display:flex;align-items:flex-end;gap:4px;height:150px}
+.bars15 i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(#38bdf8,#8b5cf6);transform-origin:bottom;animation:grow .9s both}
+@keyframes grow{from{transform:scaleY(0)}}
+.idea{display:flex;gap:10px;align-items:flex-start;animation:rise .5s both}
+.idea svg.lucide{flex:none;width:20px;height:20px;color:var(--gold)}
+#aout [data-tab=fix] tr{display:grid;grid-template-columns:32px 1fr;padding:10px 0;border-bottom:1px solid var(--line)}
+#aout [data-tab=fix] :is(td,th){border:0;padding:2px 0}
+#aout [data-tab=fix] tr>*:nth-child(n+3){grid-column:2}
+
+.acc{max-width:460px;margin:0 auto;display:grid;gap:12px}
+.acc.hide,.reg.hide{display:none}
+.reg{display:grid;gap:12px}
+#mystreams{margin-bottom:16px}
+.sbtn{display:flex;gap:12px;align-items:center;width:100%;margin-top:8px;text-align:left}
+.sbtn img{width:96px;border-radius:8px}
+.sbtn small{display:block;color:var(--mute)}
+.sbtn.live small{color:#ef4444;font-weight:800}
+#adiag{margin-bottom:12px;padding:12px 16px;border:2px solid #f59e0b;border-radius:12px;background:var(--surface);font-weight:600}
+#adiag:empty{display:none}
 </style>
 </head>
 <body data-theme="light">
@@ -416,6 +464,7 @@ body.viewer[data-theme=glow][data-tool=give]{color-scheme:light;--text:#05070d;-
     <button data-v="home" class="on"><i data-lucide="house"></i>Strona główna</button>
     <button data-v="stream"><i data-lucide="radio"></i>Stream</button>
     <button data-v="an"><i data-lucide="chart-column"></i>Analiza</button>
+    <button data-v="acc"><i data-lucide="circle-user"></i><span id="navacc">Konto</span></button>
   </nav>
   <svg class="sidetrees" viewBox="0 0 236 110" aria-hidden="true">
     <path d="M34 20 52 46H44L62 70H52L70 94H-2L16 70H6L24 46H16ZM196 36l16 22h-7l15 20h-9l15 20h-62l15-20h-9l15-20h-7Z" fill="#14714a"/>
@@ -441,13 +490,15 @@ body.viewer[data-theme=glow][data-tool=give]{color-scheme:light;--text:#05070d;-
     <button class="tool" style="--c:#e0245e" data-go="stream"><span class="ico"><i data-lucide="radio"></i></span><b>Stream</b><span>Wklej link do live: statystyki na żywo, cel subów, giveaway, ankieta z czatu, odliczanie, przerwa i koło.</span></button>
     <button class="tool" style="--c:#8b46e8" data-go="an"><span class="ico"><i data-lucide="chart-column"></i></span><b>Analiza</b><span>Wklej link do kanału: publiczne statystyki i lista rzeczy do poprawy.</span></button>
   </div>
+  <div class="pills steps"><span><i data-lucide="link"></i>1. Wklej link</span><span><i data-lucide="mouse-pointer-click"></i>2. Wybierz narzędzie</span><span><i data-lucide="tv"></i>3. Pokaż widzom</span></div>
 </div>
 
 <nav id="sub" class="row hide">
-  <button data-s="live"><i data-lucide="activity"></i>Na żywo</button><button data-s="give"><i data-lucide="gift"></i>Giveaway</button><button data-s="poll"><i data-lucide="vote"></i>Ankieta</button><button data-s="count"><i data-lucide="timer"></i>Odliczanie</button><button data-s="brb"><i data-lucide="coffee"></i>Przerwa</button><button data-s="wheel"><i data-lucide="disc-3"></i>Koło</button><button id="unlink"><i data-lucide="unplug"></i>Zmień stream</button>
+  <button data-s="live"><i data-lucide="activity"></i>Na żywo</button><button data-s="hub"><i data-lucide="layout-grid"></i>Menu</button><button data-s="qa"><i data-lucide="messages-square"></i>Q&amp;A</button><button data-s="guess"><i data-lucide="target"></i>Zgadnij</button><button data-s="give"><i data-lucide="gift"></i>Giveaway</button><button data-s="poll"><i data-lucide="vote"></i>Ankieta</button><button data-s="count"><i data-lucide="timer"></i>Odliczanie</button><button data-s="brb"><i data-lucide="coffee"></i>Przerwa</button><button data-s="wheel"><i data-lucide="disc-3"></i>Koło</button><button id="unlink"><i data-lucide="unplug"></i>Zmień stream</button>
 </nav>
 
 <div id="v-stream" class="view hide">
+<section id="mystreams" class="card hide"></section>
   <section id="home" class="card">
     <div class="big"><i data-lucide="radio"></i></div>
     <h2>Wklej link do streama</h2>
@@ -483,6 +534,47 @@ Roblox</textarea></label>
     <div class="row"><button class="main" id="pgo"><i data-lucide="vote"></i><span id="pgol">Start ankiety</span></button><button data-view="poll"><i data-lucide="tv"></i>Tryb dla widzów</button></div>
   </section>
 </div></div>
+
+<div id="v-hub" class="view hide"><h2>Co chcesz zrobić?</h2><div class="hubg"><button class="tool" style="--c:#8b46e8" data-go="qa"><span class="ico"><i data-lucide="messages-square"></i></span><b>Pytania i odpowiedzi</b><span>Czat pyta, Ty odpowiadasz</span></button><button class="tool" style="--c:#e0245e" data-go="live"><span class="ico"><i data-lucide="activity"></i></span><b>Na żywo</b><span>Widzowie, łapki i cel</span></button><button class="tool" style="--c:#d97706" data-go="give"><span class="ico"><i data-lucide="gift"></i></span><b>Giveaway</b><span>Losowanie z czatu</span></button><button class="tool" style="--c:#0284c7" data-go="poll"><span class="ico"><i data-lucide="vote"></i></span><b>Ankieta</b><span>Czat głosuje liczbami</span></button><button class="tool" style="--c:#059669" data-go="guess"><span class="ico"><i data-lucide="target"></i></span><b>Zgadnij liczbę</b><span>Gra dla czatu</span></button><button class="tool" style="--c:#c026d3" data-go="count"><span class="ico"><i data-lucide="timer"></i></span><b>Odliczanie</b><span>Start za chwilę</span></button><button class="tool" style="--c:#b45309" data-go="brb"><span class="ico"><i data-lucide="coffee"></i></span><b>Przerwa</b><span>Zaraz wracam</span></button><button class="tool" style="--c:#4f46e5" data-go="wheel"><span class="ico"><i data-lucide="disc-3"></i></span><b>Koło</b><span>Wylosuj decyzję</span></button></div></div>
+
+<div id="v-qa" class="view hide"><div class="split">
+  <div class="screen"><canvas class="fx" data-kind="stage" aria-hidden="true"></canvas><h2>Q&amp;A</h2><div id="qbox"><p class="qbig">Zadawajcie pytania!</p></div><p id="qhint">Napisz na czacie: !pytanie i treść</p></div>
+  <section class="card">
+    <label>Co jest pytaniem?<select id="qmode"><option value="cmd">!pytanie treść</option><option value="q">Każda wiadomość z „?”</option></select></label>
+    <button id="qgo"><i data-lucide="inbox"></i><span id="qgol">Zbieraj pytania</span></button>
+    <p class="empty">Pytania w kolejce: <b id="qn">0</b></p>
+    <div class="row"><button class="main" id="qstart"><i data-lucide="play"></i>Zacznij</button><button id="qnext"><i data-lucide="check"></i>Dalej</button><button id="qskip"><i data-lucide="skip-forward"></i>Pomiń</button></div>
+    <button data-view="qa"><i data-lucide="tv"></i>Tryb dla widzów</button>
+  </section>
+</div></div>
+
+<div id="v-guess" class="view hide"><div class="split">
+  <div class="screen"><canvas class="fx" data-kind="stage" aria-hidden="true"></canvas><h2>Zgadnij liczbę</h2><div id="gbox"><p class="qbig">Kto trafi?</p></div></div>
+  <section class="card">
+    <label>Liczba od 1 do<input id="gmax" type="number" min="10" value="100"></label>
+    <button class="main" id="gstart"><i data-lucide="play"></i>Nowa runda</button>
+    <button data-view="guess"><i data-lucide="tv"></i>Tryb dla widzów</button>
+  </section>
+</div></div>
+
+<div id="v-acc" class="view hide">
+  <p id="adiag" class="acc" role="alert"></p>
+  <form id="aform" class="card acc">
+    <div class="row"><button type="button" class="main" id="tlog"><i data-lucide="log-in"></i>Logowanie</button><button type="button" id="treg"><i data-lucide="user-plus"></i>Załóż konto</button></div>
+    <button type="button" id="agoogle"><i data-lucide="globe"></i>Kontynuuj z Google</button>
+    <p class="empty">albo emailem i hasłem</p>
+    <label>Email<input id="aemail" type="email" autocomplete="email" required></label>
+    <div class="reg hide"><label>Nazwa (pseudonim)<input id="anick" maxlength="30"></label><label>Link do kanału (opcjonalnie)<input id="akanal" placeholder="youtube.com/@twojkanal"></label></div>
+    <label>Hasło<input id="apass" type="password" autocomplete="current-password" minlength="6" required></label>
+    <div class="reg hide"><label>Powtórz hasło<input id="apass2" type="password" autocomplete="new-password"></label></div>
+    <button class="main" id="asend"><span id="asendl">Zaloguj</span></button>
+    <button type="button" id="areset">Nie pamiętam hasła</button>
+  </form>
+  <section id="auser" class="card acc hide"><h2 id="ahello"></h2><p id="amail" class="empty"></p>
+    <label>Pseudonim<input id="pnick" maxlength="30"></label><label>Link do kanału<input id="pkanal"></label>
+    <button class="main" id="psave"><i data-lucide="save"></i>Zapisz</button><button id="alogout"><i data-lucide="log-out"></i>Wyloguj</button>
+  </section>
+</div>
 
 <div id="v-an" class="view hide">
   <section class="card"><h2><i data-lucide="search"></i>Analiza kanału</h2>
@@ -599,6 +691,7 @@ Wyzwanie od czatu</textarea></label>
   <button data-d="cd" data-for="count"><i data-lucide="play"></i>Start/pauza</button>
   <button data-d="reset" data-for="count"><i data-lucide="rotate-ccw"></i>Reset</button>
   <button data-d="spin" data-for="wheel"><i data-lucide="disc-3"></i>Zakręć</button>
+  <button data-d="qstart" data-for="qa">Zacznij</button><button data-d="qnext" data-for="qa">Dalej</button><button data-d="qskip" data-for="qa">Pomiń</button><button data-d="gstart" data-for="guess">Nowa runda</button>
   <button data-d="poll" data-for="poll">Ankieta start/stop</button>
   <button data-d="exit"><i data-lucide="x"></i>Wyjdź</button>
 </div>
@@ -938,15 +1031,15 @@ $('close').onclick=()=>{if(busy)return msg('Najpierw dokończ losowanie.');cance
 /* ---------- menu i kategorie ---------- */
 let brbStart=Date.now(),linked=false,vid=null,cid=null,statT=0,pollRun=0;
 function go(v){
-  if(v==='stream'&&linked)v='live';
-  if(['live','give','poll','count','brb','wheel'].includes(v)&&!linked)v='stream';
-  const cat=v==='home'||v==='an'?v:'stream';
+  if(v==='stream'&&linked)v='hub';
+  if(['hub','qa','guess','live','give','poll','count','brb','wheel'].includes(v)&&!linked)v='stream';
+  const cat=['home','an','acc'].includes(v)?v:'stream';
   qa('#bar button').forEach(x=>x.classList.toggle('on',x.dataset.v===cat));
   qa('.view').forEach(e=>e.classList.toggle('hide',e.id!=='v-'+v));
   $('sub').classList.toggle('hide',cat!=='stream'||!linked);
   qa('[data-s]').forEach(x=>x.classList.toggle('main',x.dataset.s===v));
   if(v==='brb')brbStart=Date.now();
-  scrollTo(0,0);repaint();
+  scrollTo(0,0);repaint();window.onGo?.(v);
 }
 qa('#bar button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 qa('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -977,8 +1070,8 @@ async function stats(){
   }catch(e){msg('Błąd statystyk: '+e.message)}
 }
 $('gtype').onchange=$('gnum').oninput=goal;
-function opened(id,ch){linked=true;vid=id;cid=ch;st={};clearInterval(statT);stats();statT=setInterval(stats,20000);go('live')}
-function unlink(){linked=false;vid=cid=null;clearInterval(statT);stopPoll();go('stream')}
+function opened(id,ch){linked=true;vid=id;cid=ch;st={};clearInterval(statT);stats();statT=setInterval(stats,20000);go('hub')}
+function unlink(){linked=false;vid=cid=null;clearInterval(statT);stopPoll();qaRun++;gRun++;queue=[];answering=false;$('qn').textContent=0;$('qgol').textContent='Zbieraj pytania';go('stream')}
 
 /* ---------- ankieta z czatu ---------- */
 let votes=new Map();
@@ -1009,6 +1102,109 @@ $('pgo').onclick=async()=>{
 };
 $('pq').oninput=$('popts').oninput=bars;bars();
 
+/* ---------- wspólny odczyt czatu ---------- */
+async function chatLoop(alive,onMsg){
+  const chat=(await api('videos',{part:'liveStreamingDetails',id:vid})).items[0]?.liveStreamingDetails?.activeLiveChatId;
+  if(!chat)throw new Error('brak aktywnego czatu.');
+  let token='',first=true;
+  while(alive()){
+    const d=await api('liveChat/messages',{liveChatId:chat,part:'snippet,authorDetails',maxResults:2000,...(token&&{pageToken:token})});
+    if(!alive())return;
+    if(!first)d.items.forEach(onMsg);
+    first=false;token=d.nextPageToken;
+    await sleep(Math.max(5000,d.pollingIntervalMillis||0));
+  }
+}
+const who=m=>({n:m.authorDetails.displayName,a:m.authorDetails.profileImageUrl});
+function personCard(p,text){
+  const c=document.createElement('div'),b=document.createElement('b'),t=document.createElement('p');c.className='qcard';
+  const av=p.a?Object.assign(new Image(),{referrerPolicy:'no-referrer',src:p.a,alt:''}):Object.assign(document.createElement('i'),{textContent:p.n[0]});
+  b.textContent=p.n;
+  text.split(/\s+/).forEach((w,i)=>{const e=document.createElement('span');e.textContent=w;e.style.animationDelay=.5+i*.07+'s';t.append(e,' ')});
+  c.append(av,b,t);return c;
+}
+const big=t=>Object.assign(document.createElement('p'),{className:'qbig',textContent:t});
+
+/* ---------- Q&A ---------- */
+let qaRun=0,queue=[],answering=false,qBusy=false;
+const qcount=()=>{$('qn').textContent=queue.length};
+function addQ(m){
+  let t=(m.snippet.displayMessage||'').trim();
+  if($('qmode').value==='cmd'){const r=t.match(/^!(?:pytanie|p)\s+(.+)/i);if(!r)return;t=r[1]}else if(!t.includes('?'))return;
+  if(queue.length>=100||queue.some(q=>q.t===t))return;
+  queue.push({t,...who(m)});qcount();
+  if(!answering)$('qbox').replaceChildren(big('Pytań: '+queue.length));
+}
+$('qmode').onchange=()=>{$('qhint').textContent=$('qmode').value==='cmd'?'Napisz na czacie: !pytanie i treść':'Napisz pytanie ze znakiem „?”'};
+$('qgo').onclick=async()=>{
+  if($('qgol').textContent!=='Zbieraj pytania'){qaRun++;$('qgol').textContent='Zbieraj pytania';return}
+  const my=++qaRun;$('qgol').textContent='Zatrzymaj zbieranie';
+  try{
+    if(!vid){for(const t of ['Jak zacząłeś streamować?','W co gramy jutro?','Jaka jest Twoja ulubiona gra?'])queue.push({t,n:'Widz testowy',a:''});qcount();$('qbox').replaceChildren(big('Pytań: '+queue.length));return}
+    await chatLoop(()=>my===qaRun,addQ);
+  }catch(e){if(my===qaRun){qaRun++;$('qgol').textContent='Zbieraj pytania';msg('Błąd: '+e.message)}}
+};
+async function nextQ(skip){
+  if(!answering||qBusy)return;qBusy=true;
+  const c=$('qbox').firstElementChild;
+  if(c&&!calm)await c.animate({transform:skip?'translateY(70%) rotate(14deg)':'translateX(-120%) rotate(-14deg)',opacity:0},{duration:380,easing:'ease-in',fill:'forwards'}).finished;
+  const q=queue.shift();qcount();
+  if(q)$('qbox').replaceChildren(personCard(q,q.t));else{answering=false;$('qbox').replaceChildren(big('Dzięki za pytania!'));burst()}
+  qBusy=false;
+}
+$('qstart').onclick=()=>{if(answering)return;if(!queue.length)return msg('Nie ma jeszcze pytań. Kliknij „Zbieraj pytania”.');answering=true;burst();nextQ()};
+$('qnext').onclick=()=>nextQ(false);$('qskip').onclick=()=>nextQ(true);
+
+/* ---------- zgadnij liczbę ---------- */
+let gRun=0;
+$('gstart').onclick=async()=>{
+  const my=++gRun,max=Math.max(10,Math.floor(+$('gmax').value)||100),num=1+rnd(max);
+  let lo=1,hi=max,won=false;
+  const show=()=>$('gbox').replaceChildren(big(lo+' – '+hi),Object.assign(document.createElement('p'),{textContent:'Piszcie liczbę na czacie'}));
+  const guess=(n,p)=>{
+    if(won||!Number.isInteger(n)||n<lo||n>hi)return;
+    if(n===num){won=true;$('gbox').replaceChildren(personCard(p,'Trafione: '+num));burst();return}
+    if(n<num)lo=n+1;else hi=n-1;show();
+  };
+  show();
+  try{
+    if(!vid){while(my===gRun&&!won){await sleep(800);if(my===gRun)guess(lo+rnd(hi-lo+1),{n:'Widz testowy',a:''})}return}
+    await chatLoop(()=>my===gRun&&!won,m=>guess(Number((m.snippet.displayMessage||'').trim()),who(m)));
+  }catch(e){msg('Błąd: '+e.message)}
+};
+
+/* ---------- podzakładki analizy ---------- */
+let lastOld=null;
+function tabs(){
+  if(!lastOld)return;
+  const o=lastOld,out=$('aout'),secs=[...out.children],ic=n=>`<i data-lucide="${n}"></i>`;
+  const names={'Co poprawić':'fix','Najlepsze':'vid','Najsłabsze':'vid'};
+  secs.slice(1).forEach(s=>s.dataset.tab=names[s.querySelector('h2').textContent]||'stat');
+  const good=out.querySelectorAll('.good').length,total=good+out.querySelectorAll('.bad').length;
+  const last=o.slice(0,15).reverse(),max=Math.max(...last.map(v=>v.views));
+  const best=key=>{const g={};o.forEach(v=>(g[key(v)]??=[]).push(v.views));return Object.entries(g).filter(e=>e[1].length>1).sort((a,b)=>med(b[1])-med(a[1]))[0]?.[0]};
+  const rank=[...o].sort((a,b)=>b.views-a.views),count={};
+  rank.slice(0,Math.max(3,o.length>>2)).forEach(v=>new Set(v.title.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)).forEach(w=>count[w]=(count[w]||0)+1));
+  const words=Object.entries(count).filter(e=>e[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,6).map(e=>e[0]);
+  const d=best(v=>v.date.getDay()),h=best(v=>v.date.getHours()),f=best(v=>v.type),ideas=[];
+  if(d!=null)ideas.push(['calendar-days','Kolejny film dodaj w '+['niedzielę','poniedziałek','wtorek','środę','czwartek','piątek','sobotę'][d]+'.']);
+  if(h!=null)ideas.push(['clock',`Spróbuj publikować około ${h}:00.`]);
+  if(f)ideas.push(['film','Najlepszą medianę ma format: '+{film:'filmy',short:'krótkie filmy',live:'live'}[f]+'.']);
+  if(words.length)ideas.push(['type','Słowa powtarzające się w tytułach hitów: '+esc(words.join(', '))+'.']);
+  rank.slice(0,3).forEach(v=>ideas.push(['lightbulb',`Zrób drugą część: „${esc(v.title)}”`]));
+  rank.slice(-2).forEach(v=>ideas.push(['refresh-cw',`Daj nowy tytuł i miniaturę: „${esc(v.title)}”`]));
+  secs[0].insertAdjacentHTML('afterend',`<div class="row atabs">${[['over','layout-dashboard','Przegląd'],['fix','wrench','Co poprawić'],['tips','lightbulb','Podpowiedzi'],['stat','chart-column','Statystyki'],['vid','film','Filmy']].map(([k,i,t])=>`<button data-k="${k}">${ic(i)}${t}</button>`).join('')}</div>
+  <section class="card" data-tab="over"><h2>${ic('gauge')}Ocena: ${good} z ${total} punktów na plus</h2><progress max="${total}" value="${good}"></progress><p>Wyświetlenia ostatnich ${last.length} publikacji (od najstarszej):</p><div class="bars15">${last.map((v,i)=>`<i style="height:${Math.max(2,v.views/max*100)}%;animation-delay:${i*.05}s" title="${esc(v.title)}: ${nf(v.views)}"></i>`).join('')}</div></section>
+  <section class="card" data-tab="tips"><h2>${ic('lightbulb')}Podpowiedzi</h2>${ideas.map(([i,t])=>`<p class="idea">${ic(i)}<span>${t}</span></p>`).join('')}<p class="empty">To wskazówki z małej próbki, nie gwarancja wyniku.</p></section>`);
+  const bar=out.querySelector('.atabs');
+  const pick=k=>{out.querySelectorAll('[data-tab]').forEach(s=>s.classList.toggle('hide',s.dataset.tab!==k));bar.querySelectorAll('button').forEach(b=>b.classList.toggle('main',b.dataset.k===k));window.lucide?.createIcons()};
+  bar.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)};
+  pick('over');
+}
+
+/* ---------- efekt kliknięcia ---------- */
+addEventListener('pointerdown',e=>{if(calm)return;const d=document.createElement('i');d.className='rip';d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px`;document.body.append(d);setTimeout(()=>d.remove(),600)});
+
 /* ---------- analiza kanału ---------- */
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const med=a=>{const b=a.filter(x=>!isNaN(x)).sort((x,y)=>x-y),m=b.length>>1;return b.length?(b.length%2?b[m]:(b[m-1]+b[m])/2):NaN};
@@ -1030,7 +1226,7 @@ async function analyze(){
     if(!ch)throw new Error('nie znaleziono kanału.');
     const list=await api('playlistItems',{part:'contentDetails',playlistId:ch.contentDetails.relatedPlaylists.uploads,maxResults:50});
     const items=list.items.length?(await api('videos',{part:'snippet,statistics,contentDetails,liveStreamingDetails',id:list.items.map(i=>i.contentDetails.videoId).join(',')})).items:[];
-    render(ch,items);
+    lastOld=null;render(ch,items);tabs();
   }catch(e){out.innerHTML='<section class="card">Błąd: '+esc(e.message)+'</section>'}
   $('ago').disabled=false;window.lucide?.createIcons();
 }
@@ -1040,7 +1236,7 @@ function render(ch,items){
     return{id:v.id,title:v.snippet.title,desc:v.snippet.description||'',date,views,sec,type:v.liveStreamingDetails?'live':sec<=180?'short':'film',
     like:s.likeCount==null?NaN:+s.likeCount/views*100,com:s.commentCount==null?NaN:+s.commentCount/views*1000}}).sort((a,b)=>b.date-a.date);
   const old=all.filter(v=>now-v.date>2*day&&v.views>0);
-  const head=`<section class="card"><h2><i data-lucide="tv"></i>${esc(ch.snippet.title)}</h2><div class="nums"><div><i data-lucide="users"></i><b>${nf(subs)}</b>subów</div><div><i data-lucide="eye"></i><b>${nf(+k.viewCount)}</b>wyświetleń łącznie</div><div><i data-lucide="film"></i><b>${nf(+k.videoCount)}</b>filmów</div>`;
+  lastOld=old;const head=`<section class="card"><h2><i data-lucide="tv"></i>${esc(ch.snippet.title)}</h2><div class="nums"><div><i data-lucide="users"></i><b>${nf(subs)}</b>subów</div><div><i data-lucide="eye"></i><b>${nf(+k.viewCount)}</b>wyświetleń łącznie</div><div><i data-lucide="film"></i><b>${nf(+k.videoCount)}</b>filmów</div>`;
   if(old.length<3){$('aout').innerHTML=head+'</div></section><section class="card">Za mało filmów starszych niż 2 dni (potrzeba 3), żeby coś uczciwie ocenić.</section>';return}
   const m=med(old.map(v=>v.views)),like=med(old.map(v=>v.like)),com=med(old.map(v=>v.com));
   const month=all.filter(v=>now-v.date<30*day).length,since=Math.floor((now-all[0].date)/day);
@@ -1141,7 +1337,7 @@ $('vgive').onclick=()=>{
   const w=$('word').value.trim();$('vword').textContent=w?'Napisz '+w+' na czacie, żeby wziąć udział':'Napisz cokolwiek na czacie, żeby wziąć udział';
   msg('');viewer(true,'give');
 };
-const dock={signup:'start',draw:'go',cd:'cdgo',reset:'cdreset',spin:'wspin',poll:'pgo'};
+const dock={signup:'start',draw:'go',cd:'cdgo',reset:'cdreset',spin:'wspin',poll:'pgo',qstart:'qstart',qnext:'qnext',qskip:'qskip',gstart:'gstart'};
 qa('#dock button').forEach(b=>b.onclick=()=>{b.blur();b.dataset.d==='exit'?viewer(false):$(dock[b.dataset.d]).click()});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('viewer'))viewer(false)});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;setPop(false);if(document.body.classList.contains('viewer'))viewer(false)});
@@ -1252,6 +1448,114 @@ theme(saved||'light');
   const end=()=>{if(done)return;done=true;el.classList.add('out');document.body.classList.add('ready');setTimeout(()=>{el.remove();burst()},800)};
   el.onclick=end;setTimeout(end,2900);
 })();
+
+/* ---------- zabezpieczenie logowania ---------- */
+const say=t=>{$('adiag').textContent=t;msg(t)};
+const noFb=()=>{if(!window.fbReady)say('Nie załadował się Firebase. Otwórz stronę w Chrome lub Safari z adresu https (nie w podglądzie pliku) i sprawdź internet oraz blokadę reklam.')};
+$('aform').addEventListener('submit',e=>{e.preventDefault();noFb()});
+$('agoogle').addEventListener('click',noFb);
+addEventListener('load',()=>{
+  noFb();
+  if(window.fbReady&&!location.protocol.startsWith('http'))say('Strona jest otwarta z pliku. Logowanie Google zadziała dopiero po wrzuceniu na hosting.');
+});
+</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,updateProfile,signOut,GoogleAuthProvider,signInWithPopup} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+import {getDatabase,ref,get,set,update} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
+const app=initializeApp({apiKey:'AIzaSyAd7wiwFgPaiVh299ZTt2CnMhWnDIE0mGE',authDomain:'parelo.firebaseapp.com',databaseURL:'https://parelo-default-rtdb.firebaseio.com',projectId:'parelo',storageBucket:'parelo.firebasestorage.app',messagingSenderId:'641490504366',appId:'1:641490504366:web:402c245f9055ef225abb3f'});
+const auth=getAuth(app),db=getDatabase(app),node=u=>ref(db,'livetools_users/'+u.uid);
+let me=null,reg=false,registering=false,req=0;
+const errs={'auth/web-storage-unsupported':'Przeglądarka blokuje zapis danych. Otwórz stronę w Chrome lub Safari.','auth/operation-not-supported-in-this-environment':'Otwórz stronę z adresu https, nie z pliku.','auth/popup-closed-by-user':'Zamknięto okno Google.','auth/popup-blocked':'Przeglądarka zablokowała okno. Zezwól na wyskakujące okna.','auth/unauthorized-domain':'Dodaj tę domenę w Firebase: Authentication, Settings, Authorized domains.','auth/account-exists-with-different-credential':'Ten email ma konto na hasło. Zaloguj się hasłem.','auth/email-already-in-use':'Ten email ma już konto.','auth/invalid-email':'Nieprawidłowy email.','auth/weak-password':'Hasło musi mieć co najmniej 6 znaków.','auth/invalid-credential':'Zły email lub hasło.','auth/too-many-requests':'Za dużo prób. Spróbuj później.','auth/network-request-failed':'Brak połączenia.','auth/operation-not-allowed':'Włącz logowanie Email/Hasło w konsoli Firebase.','auth/configuration-not-found':'Włącz Authentication w konsoli Firebase.'};
+const fail=e=>say((errs[e.code]||(/permission.denied/i.test(e.message)?'Baza odrzuciła dostęp. Dodaj regułę dla livetools_users.':'Błąd: '+e.message))+(e.code?' ['+e.code+']':''));
+
+async function load(u){
+  let p=null;
+  if(u){
+    p={nick:u.displayName||u.email,kanal:''};
+    try{const d=await get(node(u));if(d.exists())p={...p,...d.val()}}catch(e){fail(e)}
+    if(auth.currentUser?.uid!==u.uid)return;
+  }
+  const changed=p?.kanal!==me?.kanal;me=p;
+  $('aform').classList.toggle('hide',!!me);$('auser').classList.toggle('hide',!me);
+  $('mystreams').classList.toggle('hide',!me);
+  $('navacc').textContent=me?me.nick:'Konto';
+  if(me){$('ahello').textContent='Cześć, '+me.nick+'!';$('amail').textContent=u.email;$('pnick').value=me.nick;$('pkanal').value=me.kanal}
+  if(changed){$('alink').value=me?.kanal||'';$('aout').replaceChildren()}
+  if(!$('v-stream').classList.contains('hide'))streams();
+}
+onAuthStateChanged(auth,u=>{if(!registering)load(u)});
+
+async function streams(){
+  const box=$('mystreams'),my=++req;
+  if(!me)return;
+  const show=t=>{box.innerHTML='<h2>Twoje streamy</h2>';if(t)box.append(Object.assign(document.createElement('p'),{textContent:t}))};
+  if(!me.kanal)return show('Dodaj link do kanału w zakładce Konto, a streamy pojawią się tu same.');
+  show('Szukam…');
+  try{
+    const q=await channelQuery(me.kanal.trim());
+    const ch=q&&(await api('channels',{part:'contentDetails',...q})).items?.[0];
+    if(!ch)throw new Error('nie znaleziono kanału z Twojego konta.');
+    const l=await api('playlistItems',{part:'contentDetails',playlistId:ch.contentDetails.relatedPlaylists.uploads,maxResults:25});
+    const all=l.items.length?(await api('videos',{part:'snippet',id:l.items.map(i=>i.contentDetails.videoId).join(',')})).items:[];
+    if(my!==req)return;
+    const list=all.filter(v=>v.snippet.liveBroadcastContent!=='none').sort(v=>v.snippet.liveBroadcastContent==='live'?-1:1);
+    show(list.length?'':'Nie ma teraz trwającego ani zaplanowanego publicznego live.');
+    for(const v of list){
+      const live=v.snippet.liveBroadcastContent==='live',b=document.createElement('button'),t=document.createElement('span'),k=document.createElement('small');
+      b.className='sbtn'+(live?' live':'');t.textContent=v.snippet.title;k.textContent=live?'NA ŻYWO':'Zaplanowany';t.append(k);
+      b.append(Object.assign(new Image(),{src:v.snippet.thumbnails.default.url,alt:''}),t);
+      b.onclick=()=>{$('link').value='https://youtu.be/'+v.id;$('connect').click()};
+      box.append(b);
+    }
+    box.append(Object.assign(document.createElement('button'),{className:'sbtn',textContent:'Odśwież listę',onclick:streams}));
+  }catch(e){if(my===req)show('Błąd: '+e.message)}
+}
+window.onGo=v=>{
+  if(v==='stream')streams();
+  if(v==='an'&&me?.kanal&&!$('aout').children.length&&!$('ago').disabled)$('ago').click();
+};
+
+function mode(r){
+  reg=r;document.querySelectorAll('.reg').forEach(e=>e.classList.toggle('hide',!r));
+  $('tlog').classList.toggle('main',!r);$('treg').classList.toggle('main',r);$('areset').classList.toggle('hide',r);
+  $('asendl').textContent=r?'Załóż konto':'Zaloguj';$('apass').autocomplete=r?'new-password':'current-password';
+}
+$('tlog').onclick=()=>mode(false);$('treg').onclick=()=>mode(true);
+$('aform').onsubmit=async e=>{
+  e.preventDefault();$('adiag').textContent='';
+  const email=$('aemail').value.trim(),pass=$('apass').value,nick=$('anick').value.trim(),kanal=$('akanal').value.trim();
+  if(reg&&!nick)return msg('Wpisz pseudonim.');
+  if(reg&&pass!==$('apass2').value)return msg('Hasła nie są takie same.');
+  $('asend').disabled=true;
+  try{
+    if(reg){
+      registering=true;
+      const {user}=await createUserWithEmailAndPassword(auth,email,pass);
+      await updateProfile(user,{displayName:nick});
+      await set(node(user),{nick,kanal,utworzono:new Date().toISOString()});
+      msg('Konto gotowe!');
+    }else{await signInWithEmailAndPassword(auth,email,pass);msg('Zalogowano.')}
+    $('aform').reset();
+  }catch(x){fail(x)}
+  finally{$('asend').disabled=false;if(registering){registering=false;if(auth.currentUser)load(auth.currentUser)}}
+};
+$('psave').onclick=async()=>{
+  const u=auth.currentUser,nick=$('pnick').value.trim()||me.nick,kanal=$('pkanal').value.trim();
+  try{await update(node(u),{nick,kanal});await updateProfile(u,{displayName:nick});await load(u);msg('Zapisane.')}catch(x){fail(x)}
+};
+$('alogout').onclick=()=>signOut(auth);
+$('areset').onclick=()=>{
+  const email=$('aemail').value.trim();
+  if(!email)return msg('Najpierw wpisz email.');
+  sendPasswordResetEmail(auth,email).then(()=>msg('Jeśli konto istnieje, na email przyjdzie link.'),fail);
+};
+$('agoogle').onclick=async()=>{
+  if(location.protocol==='file:')return say('Google nie działa z pliku na dysku. Otwórz stronę z hostingu lub localhost.');
+  try{await signInWithPopup(auth,new GoogleAuthProvider());msg('Zalogowano przez Google.')}
+  catch(e){if(e.code!=='auth/cancelled-popup-request')fail(e)}
+};
+window.fbReady=true;
 </script>
 </body>
 </html>
